@@ -18,7 +18,7 @@ import {
   INITIAL_PROFILE,
   INITIAL_STORIES,
   INITIAL_WRITEUPS,
-} from './data/initialData';
+} from '../data/initialData';
 import {
   AuthorProfile,
   CuratedStory,
