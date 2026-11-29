@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-on-secondary-fixed-variant: var(--elixr-on-secondary-fixed-variant, #594042);
+  --color-outline-variant: var(--elixr-outline-variant, #d1c5b6);
+  --color-primary-container: var(--elixr-primary-container, #c5a46d);
+  --color-secondary-fixed: var(--elixr-secondary-fixed, #fedadb);
+  --color-tertiary-fixed: var(--elixr-tertiary-fixed, #f4dddd);
+  --color-primary-fixed-dim: var(--elixr-primary-fixed-dim, #e5c188);
+  --color-on-tertiary-fixed: var(--elixr-on-tertiary-fixed, #241919);
+  --color-outline: var(--elixr-outline, #7f7669);
+  --color-surface-container: var(--elixr-surface-container, #f9ebe5);
+  --color-error: #ba1a1a;
+  --color-surface-bright: var(--elixr-surface-bright, #fff8f5);
+  --color-secondary: var(--elixr-secondary, #725859);
+  --color-surface-container-highest: var(--elixr-surface-container-highest, #ede0da);
+  --color-secondary-container: var(--elixr-secondary-container, #fbd7d8);
+  --color-on-secondary-container: var(--elixr-on-secondary-container, #775c5d);
+  --color-primary-fixed: var(--elixr-primary-fixed, #ffdea9);
+  --color-tertiary: var(--elixr-tertiary, #6b5a5b);
+  --color-on-primary-container: var(--elixr-on-primary-container, #513a0c);
+  --color-primary: var(--elixr-primary, #755a2a);
+  --color-on-surface: var(--elixr-on-surface, #211a17);
+  --color-inverse-surface: var(--elixr-inverse-surface, #362f2b);
+  --color-on-surface-variant: var(--elixr-on-surface-variant, #4d463a);
+  --color-on-primary-fixed: #271900;
+  --color-surface: var(--elixr-surface, #fff8f5);
+  --color-inverse-on-surface: var(--elixr-inverse-on-surface, #fceee8);
+  --color-surface-container-high: var(--elixr-surface-container-high, #f3e6df);
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-surface-container-low: var(--elixr-surface-container-low, #fff1ea);
+  --color-on-primary: var(--elixr-on-primary, #ffffff);
+  --color-on-secondary: #ffffff;
+  --color-on-tertiary: #ffffff;
+  --color-surface-container-lowest: var(--elixr-surface-container-lowest, #ffffff);
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-reading: "Literata", Georgia, serif;
+  --font-ui: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+:root[data-atmosphere="candlelit"] {
+  --elixr-surface: #faf2e8; --elixr-surface-bright: #fcf7f0;
+  --elixr-surface-container-lowest: #fffcf7; --elixr-surface-container-low: #f6ebd9;
+  --elixr-surface-container: #efe1cd; --elixr-surface-container-high: #e8d8c2; --elixr-surface-container-highest: #dfd0b8;
+}
+
+:root[data-atmosphere="nocturne"] {
+  --elixr-surface: #1b1715; --elixr-surface-bright: #241f1c;
+  --elixr-surface-container-lowest: #25201d; --elixr-surface-container-low: #2b2521;
+  --elixr-surface-container: #322b26; --elixr-surface-container-high: #3b332d; --elixr-surface-container-highest: #453c36;
+  --elixr-on-surface: #f4ebe4; --elixr-on-surface-variant: #d0c3b6;
+  --elixr-outline: #a89b8d; --elixr-outline-variant: #4d443c;
+  --elixr-primary: #dfb877; --elixr-on-primary: #291c05; --elixr-primary-container: #9e7e46;
+  --elixr-on-primary-container: #fff4df; --elixr-primary-fixed: #4d3b1b;
+  --elixr-secondary: #d7b2b4; --elixr-secondary-container: #4a3436; --elixr-on-secondary-container: #f7dbdc;
+  --elixr-tertiary-fixed: #403334; --elixr-on-tertiary-fixed: #f2e1e1;
+  --elixr-inverse-surface: #f4ebe4; --elixr-inverse-on-surface: #211a17;
+}
+
+@layer base {
+  html, body { width: 100%; margin: 0; padding: 0; min-height: 100%; font-family: var(--font-ui); background-color: var(--color-surface); color: var(--color-on-surface); }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; font-size: 22px; line-height: 1; user-select: none; }
+}
+
+.font-display { font-family: var(--font-display); }
+.font-reading { font-family: var(--font-reading); }
+.font-ui { font-family: var(--font-ui); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
