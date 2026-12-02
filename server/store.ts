@@ -6,7 +6,9 @@ import { INITIAL_PROFILE, INITIAL_WRITEUPS } from '../src/data/initialData.ts';
 import type { AuthorProfile, WriteUpComment, WriteUpPost } from '../src/types.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.resolve(__dirname, '../data');
+const DATA_DIR = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : path.resolve(__dirname, '../data');
 const DB_PATH = path.join(DATA_DIR, 'elixr-db.json');
 
 export interface StoredUser extends AuthorProfile {
